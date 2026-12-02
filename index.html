@@ -557,66 +557,66 @@ await view.ready;
 import { defineElement } from "@byuwur/csv.view/element";
 import "@byuwur/csv.view/style.css";
 
-defineElement();
-const element = document.createElement("by-csv-view");
+const CSVview = defineElement();
+const element = new CSVview();
 element.value = "name,count\nAda,2";
 document.body.append(element);</textarea
             >
             <textarea id="example-react" data-language="jsx">
 import React from "react";
-import CSVView from "@byuwur/csv.view/react";
+import CSVview from "@byuwur/csv.view/react";
 import "@byuwur/csv.view/style.css";
 
 export default function App() {
   const value = "name,count\nAda,2";
-  return <CSVView value={value} />;
+  return <CSVview value={value} />;
 }</textarea
             >
             <textarea id="example-preact" data-language="jsx">
 import React from "react";
-import CSVView from "@byuwur/csv.view/react";
+import CSVview from "@byuwur/csv.view/react";
 import "@byuwur/csv.view/style.css";
 
 export function App() {
   const value = "name,count\nAda,2";
-  return <CSVView value={value} />;
+  return <CSVview value={value} />;
 }
 
 export default App;</textarea
             >
             <textarea id="example-vue" data-language="html">
 &lt;script setup>
-import CSVView from "@byuwur/csv.view/vue";
+import CSVview from "@byuwur/csv.view/vue";
 import "@byuwur/csv.view/style.css";
 
 const value = "name,count\nAda,2";
 &lt;/script>
 
 <template>
-  <CSVView :value="value" />
+  <CSVview :value="value" />
 </template></textarea
             >
             <textarea id="example-svelte" data-language="html">
 &lt;script>
-  import CSVView from "@byuwur/csv.view/svelte";
+  import CSVview from "@byuwur/csv.view/svelte";
   import "@byuwur/csv.view/style.css";
 
   const value = "name,count\nAda,2";
 &lt;/script>
 
-<CSVView {value} /></textarea
+<CSVview {value} /></textarea
             >
             <textarea id="example-angular" data-language="typescript">
 import { Component } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
-import CSVView from "@byuwur/csv.view/angular";
+import CSVview from "@byuwur/csv.view/angular";
 import "@byuwur/csv.view/style.css";
 
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [CSVView],
-  template: '<by-csv-view [value]="value" />'
+  imports: [CSVview],
+  template: '<CSVview [value]="value" />'
 })
 class App {
   value = "name,count\nAda,2";
@@ -625,37 +625,36 @@ class App {
 bootstrapApplication(App).catch(console.error);</textarea
             >
             <textarea id="example-solid" data-language="jsx">
-import CSVView from "@byuwur/csv.view/solid";
+import CSVview from "@byuwur/csv.view/solid";
 import "@byuwur/csv.view/style.css";
 
 export default function App() {
   const value = "name,count\nAda,2";
-  return <CSVView value={value} />;
+  return <CSVview value={value} />;
 }</textarea
             >
             <textarea id="example-next" data-language="jsx">
 "use client";
 
 import React from "react";
-import CSVView from "@byuwur/csv.view/react";
+import CSVview from "@byuwur/csv.view/react";
 import "@byuwur/csv.view/style.css";
 
 export default function App() {
   const value = "name,count\nAda,2";
-  return <CSVView value={value} />;
+  return <CSVview value={value} />;
 }</textarea
             >
             <textarea id="example-astro" data-language="html">
 ---
+import { CSVview } from "@byuwur/csv.view/element";
 import "@byuwur/csv.view/style.css";
 ---
 
-<by-csv-view></by-csv-view>
+<CSVview value={"name,count\nAda,2"} />
 &lt;script>
   import { defineElement } from "@byuwur/csv.view/element";
   defineElement();
-  const element = document.querySelector("by-csv-view");
-  if (element) element.value = "name,count\nAda,2";
 &lt;/script></textarea
             >
           </template>

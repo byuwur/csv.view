@@ -14,11 +14,13 @@ export interface ViewElement extends HTMLElement {
   addEventListener(type: string, listener: EventListenerOrEventListenerObject | null, options?: boolean | AddEventListenerOptions): void;
 }
 
+export const CSVview = "by-csv-view";
+
 declare global {
-  interface HTMLElementTagNameMap { "by-csv-view": ViewElement; }
+  interface HTMLElementTagNameMap { [CSVview]: ViewElement; }
 }
 
-export function defineElement(tagName = "by-csv-view"): new () => ViewElement {
+export function defineElement(tagName: string = CSVview): new () => ViewElement {
   const registry = globalThis.customElements;
   if (!registry) throw new Error("Call defineElement() in a browser with Custom Elements support.");
   const installed = registry.get(tagName);

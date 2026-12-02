@@ -73,12 +73,12 @@ await view.ready;
 
 ```jsx
 import React from "react";
-import CSVView from "@byuwur/csv.view/react";
+import CSVview from "@byuwur/csv.view/react";
 import "@byuwur/csv.view/style.css";
 
 export default function App() {
   const value = "name,count\nAda,2";
-  return <CSVView value={value} />;
+  return <CSVview value={value} />;
 }
 ```
 
@@ -92,14 +92,14 @@ export default function App() {
 ```typescript
 import { Component } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
-import CSVView from "@byuwur/csv.view/angular";
+import CSVview from "@byuwur/csv.view/angular";
 import "@byuwur/csv.view/style.css";
 
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [CSVView],
-  template: '<by-csv-view [value]="value" />'
+  imports: [CSVview],
+  template: '<CSVview [value]="value" />'
 })
 class App {
   value = "name,count\nAda,2";
@@ -117,14 +117,14 @@ bootstrapApplication(App).catch(console.error);
 
 ```vue
 <script setup>
-import CSVView from "@byuwur/csv.view/vue";
+import CSVview from "@byuwur/csv.view/vue";
 import "@byuwur/csv.view/style.css";
 
 const value = "name,count\nAda,2";
 </script>
 
 <template>
-  <CSVView :value="value" />
+  <CSVview :value="value" />
 </template>
 ```
 
@@ -137,13 +137,13 @@ const value = "name,count\nAda,2";
 
 ```svelte
 <script>
-  import CSVView from "@byuwur/csv.view/svelte";
+  import CSVview from "@byuwur/csv.view/svelte";
   import "@byuwur/csv.view/style.css";
 
   const value = "name,count\nAda,2";
 </script>
 
-<CSVView {value} />
+<CSVview {value} />
 ```
 
 </details>
@@ -154,12 +154,12 @@ const value = "name,count\nAda,2";
 `src/App.jsx`
 
 ```jsx
-import CSVView from "@byuwur/csv.view/solid";
+import CSVview from "@byuwur/csv.view/solid";
 import "@byuwur/csv.view/style.css";
 
 export default function App() {
   const value = "name,count\nAda,2";
-  return <CSVView value={value} />;
+  return <CSVview value={value} />;
 }
 ```
 
@@ -174,12 +174,12 @@ Use a Preact project with `@preact/preset-vite`, which aliases React to `preact/
 
 ```jsx
 import React from "react";
-import CSVView from "@byuwur/csv.view/react";
+import CSVview from "@byuwur/csv.view/react";
 import "@byuwur/csv.view/style.css";
 
 export function App() {
   const value = "name,count\nAda,2";
-  return <CSVView value={value} />;
+  return <CSVview value={value} />;
 }
 
 export default App;
@@ -196,12 +196,12 @@ export default App;
 "use client";
 
 import React from "react";
-import CSVView from "@byuwur/csv.view/react";
+import CSVview from "@byuwur/csv.view/react";
 import "@byuwur/csv.view/style.css";
 
 export default function App() {
   const value = "name,count\nAda,2";
-  return <CSVView value={value} />;
+  return <CSVview value={value} />;
 }
 ```
 
@@ -214,14 +214,14 @@ export default function App() {
 
 ```vue
 <script setup>
-import CSVView from "@byuwur/csv.view/vue";
+import CSVview from "@byuwur/csv.view/vue";
 import "@byuwur/csv.view/style.css";
 
 const value = "name,count\nAda,2";
 </script>
 
 <template>
-  <CSVView :value="value" />
+  <CSVview :value="value" />
 </template>
 ```
 
@@ -234,13 +234,13 @@ const value = "name,count\nAda,2";
 
 ```svelte
 <script>
-  import CSVView from "@byuwur/csv.view/svelte";
+  import CSVview from "@byuwur/csv.view/svelte";
   import "@byuwur/csv.view/style.css";
 
   const value = "name,count\nAda,2";
 </script>
 
-<CSVView {value} />
+<CSVview {value} />
 ```
 
 </details>
@@ -252,15 +252,14 @@ const value = "name,count\nAda,2";
 
 ```astro
 ---
+import { CSVview } from "@byuwur/csv.view/element";
 import "@byuwur/csv.view/style.css";
 ---
 
-<by-csv-view></by-csv-view>
+<CSVview value={"name,count\nAda,2"} />
 <script>
   import { defineElement } from "@byuwur/csv.view/element";
   defineElement();
-  const element = document.querySelector("by-csv-view");
-  if (element) element.value = "name,count\nAda,2";
 </script>
 ```
 
@@ -269,14 +268,16 @@ import "@byuwur/csv.view/style.css";
 <details>
 <summary><img src="https://cdn.jsdelivr.net/gh/webcomponents/webcomponents-icons@9e5e637a1951c1e27dd06ca7076fb28ced4e8f77/logo/logo_48x48.png" width="18" alt="" /> Web Components</summary>
 
+The native HTML tag is `<by-csv-view>`. `defineElement()` registers it and returns its constructor.
+
 `src/main.js`
 
 ```javascript
 import { defineElement } from "@byuwur/csv.view/element";
 import "@byuwur/csv.view/style.css";
 
-defineElement();
-const element = document.createElement("by-csv-view");
+const CSVview = defineElement();
+const element = new CSVview();
 element.value = "name,count\nAda,2";
 document.body.append(element);
 ```
