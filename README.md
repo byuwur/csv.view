@@ -36,6 +36,23 @@ The renderer loads no remote scripts, fonts, or styles. Local library files work
 
 Allow the script and style origins in your CSP. Authorize inline initialization and custom theme CSS separately, or move them into local files. The controls use static HTML templates and do not support enforced Trusted Types.
 
+### npm and frameworks
+
+Install with `npm install @byuwur/csv.view`. Import the base stylesheet once. Add `@byuwur/csv.view/themes.css` when using the optional palettes.
+
+```js
+import { createInstance } from "@byuwur/csv.view";
+import "@byuwur/csv.view/style.css";
+
+const view = createInstance(document.querySelector("#example"), "name,count\nAda,2");
+await view.ready;
+// Call view.update(value, options) for changes and view.destroy() on unmount.
+```
+
+The package uses modern ES modules with top-level await. Mount it on the client. The browser uses the first loaded copy of this library?s classic global.
+
+React, Vue, Svelte, Angular and Solid components are the default exports of `/react`, `/vue`, `/svelte`, `/angular` and `/solid`. Pass `value` and `options` on the component. Preact uses `/react` with `react` and `react-dom` aliased to `preact/compat`. For a Light DOM custom element, import `defineElement` from `/element`, call it in the browser and set the `value` property of `<by-csv-view>`.
+
 ## Try it
 
 [Playground](https://csv.byuwur.co/)
