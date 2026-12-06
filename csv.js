@@ -386,6 +386,7 @@
   const csvOptions = (options) => {
     const { headers = true, skipEmptyLines = true } = options ?? {};
     const result = { delimiter: ",", pageSize: 50, ...options, headers, skipEmptyLines };
+    // Quotes and line breaks belong to CSV syntax, and a leading BOM is stripped before parsing. None can serve as a delimiter.
     if (typeof result.delimiter !== "string" || result.delimiter.length !== 1 || /["\r\n\uFEFF]/.test(result.delimiter)) throw new TypeError("delimiter must be one character other than a quote or line break.");
     result.pageSize = positive(result.pageSize, 50, 1000);
     return result;
@@ -582,6 +583,7 @@
     const serialize = () => {
       const escape = (value) => {
         const text = cellText(value);
+        // Quote fields containing the delimiter, a quote or a line break, and double any embedded quotes for CSV readers.
         return text.includes(options.delimiter) || /["\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
       };
       return [data.columns, ...data.rows].map((row) => row.map(escape).join(options.delimiter)).join("\r\n");
