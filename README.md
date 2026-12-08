@@ -342,34 +342,34 @@ viewer.destroy(); // Call when the host panel is removed.
 
 ### Options
 
-| Option             | Default     | Behavior                                                                                                                                                   |
-| ------------------ | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `delimiter`        | `","`       | One character, excluding quote, BOM, CR, and LF. No autodetection.                                                                                         |
-| `headers`          | `true`      | First text/array row supplies names. False generates `Column 1`, etc. Record input always uses its union of own keys.                                      |
-| `skipEmptyLines`   | `true`      | Skip physically empty lines. Quoted empty cells and delimiter-only rows remain.                                                                            |
-| `pageSize`         | `50`        | Rows per page, integer 1-1000; invalid values use 50.                                                                                                      |
-| `search`           | `false`     | Global case-insensitive substring search, including hidden columns.                                                                                        |
-| `columnFilters`    | `false`     | Per-column substring filters; combined with search using AND. Hidden filters remain active.                                                                |
-| `visibleColumns`   | all         | Array of zero-based indices or column names. Duplicate names match every column with that name; an empty array hides all columns.                          |
-| `copyCells`        | `false`     | Cells become keyboard-accessible copy buttons, keeping the same text and spacing.                                                                          |
-| `animations`       | `true`      | Animate controls, disclosures and theme backgrounds. Overrides the system motion preference.                                                               |
-| `appearAnimation`  | `false`     | Fade the viewer in on each render when `animations` is enabled. Initial rendering remains immediate by default.                                            |
-| `toolbar`          | `true`      | Show the viewer header; secondary tools are configured separately.                                                                                         |
-| `credits`          | `true`      | Show attribution in the header.                                                                                                                            |
-| `displayContainer` | `true`      | Show the content panel frame and inner horizontal padding. `false` also hides status information.                                                          |
-| `statusBar`        | `true`      | Show counts and metadata when `displayContainer` is true. With `statusBar: false`, loading and empty results remain visible; errors always remain visible. |
-| `columnsButton`    | `false`     | Show the column chooser.                                                                                                                                   |
-| `sorting`          | `true`      | Cycle ascending, descending, then input order; arrows show its direction.                                                                                  |
-| `pagination`       | `true`      | Paginate large tables. The pager appears only with multiple pages; false shows every row.                                                                  |
-| `theme`            | Container   | Initial `"light"` or `"dark"` mode class.                                                                                                                  |
-| `palette`          | Container   | Initial `data-theme` palette, including custom CSS names.                                                                                                  |
-| `fontSize`         | Container   | Number in rem or a CSS size such as `"1.25em"` or `"20px"`; bounded to `0.5rem`-`3rem`.                                                                    |
-| `themeToggle`      | `true`      | Show the theme toggle.                                                                                                                                     |
-| `fontSizeControls` | `true`      | Show text-size controls.                                                                                                                                   |
-| `copyButton`       | `true`      | Copy original text, or CSV serialized from record/row input, including hidden/filtered rows.                                                               |
-| `controlsSize`     | `"regular"` | `"xs"` (0.5rem), `"small"` (0.7rem), `"regular"` (0.875rem), `"large"` (1rem), or `"xl"` (1.25rem); invalid values use `"regular"`.                        |
-| `controlsCompact`  | `true`      | Keep credits beside controls; `false` stacks them. Wraps as needed.                                                                                        |
-| `controlsPosition` | `"top"`     | Sticky `"top"` or `"bottom"` toolbar; invalid values use `"top"`.                                                                                          |
+| Option             | Default             | Behavior                                                                                                                                                   |
+| ------------------ | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `delimiter`        | `","`               | One character, excluding quote, BOM, CR, and LF. No autodetection.                                                                                         |
+| `headers`          | `true`              | First text/array row supplies names. False generates `Column 1`, etc. Record input always uses its union of own keys.                                      |
+| `skipEmptyLines`   | `true`              | Skip physically empty lines. Quoted empty cells and delimiter-only rows remain.                                                                            |
+| `pageSize`         | `50`                | Rows per page, integer 1-1000; invalid values use 50.                                                                                                      |
+| `search`           | `false`             | Global case-insensitive substring search, including hidden columns.                                                                                        |
+| `columnFilters`    | `false`             | Per-column substring filters; combined with search using AND. Hidden filters remain active.                                                                |
+| `visibleColumns`   | all                 | Array of zero-based indices or column names. Duplicate names match every column with that name; an empty array hides all columns.                          |
+| `copyCells`        | `false`             | Cells become keyboard-accessible copy buttons, keeping the same text and spacing.                                                                          |
+| `animations`       | `true`              | Animate controls, disclosures and theme backgrounds. Overrides the system motion preference.                                                               |
+| `appearAnimation`  | `false`             | Fade the viewer in on each render when `animations` is enabled. Initial rendering remains immediate by default.                                            |
+| `toolbar`          | `true`              | Show the viewer header; secondary tools are configured separately.                                                                                         |
+| `credits`          | `true`              | Show attribution in the header.                                                                                                                            |
+| `displayContainer` | `true`              | Show the content panel frame and inner horizontal padding. `false` also hides status information.                                                          |
+| `statusBar`        | `true`              | Show counts and metadata when `displayContainer` is true. With `statusBar: false`, loading and empty results remain visible; errors always remain visible. |
+| `columnsButton`    | `false`             | Show the column chooser.                                                                                                                                   |
+| `sorting`          | `true`              | Cycle ascending, descending, then input order; arrows show its direction.                                                                                  |
+| `pagination`       | `true`              | Paginate large tables. The pager appears only with multiple pages; false shows every row.                                                                  |
+| `theme`            | Container           | Initial `"light"` or `"dark"` mode class.                                                                                                                  |
+| `palette`          | Container or GitHub | Initial `data-theme` palette, including custom CSS names.                                                                                                  |
+| `fontSize`         | Container           | Number in rem or a CSS size such as `"1.25em"` or `"20px"`; bounded to `0.5rem`-`3rem`.                                                                    |
+| `themeToggle`      | `true`              | Show the theme toggle.                                                                                                                                     |
+| `fontSizeControls` | `true`              | Show text-size controls.                                                                                                                                   |
+| `copyButton`       | `true`              | Copy original text, or CSV serialized from record/row input, including hidden/filtered rows.                                                               |
+| `controlsSize`     | `"regular"`         | `"xs"` (0.5rem), `"small"` (0.7rem), `"regular"` (0.875rem), `"large"` (1rem), or `"xl"` (1.25rem); invalid values use `"regular"`.                        |
+| `controlsCompact`  | `true`              | Keep credits beside controls; `false` stacks them. Wraps as needed.                                                                                        |
+| `controlsPosition` | `"top"`             | Sticky `"top"` or `"bottom"` toolbar; invalid values use `"top"`.                                                                                          |
 
 ### Appearance and limits
 
@@ -395,7 +395,7 @@ Controls use monospace by default; override `--by-view-controls-font` to change 
 
 ## Themes
 
-Use `theme` for light or dark mode and `palette` for the color scheme. Monokai, GitHub, Solarized and High Contrast are built in. Load [csv.themes.css](csv.themes.css) after the base stylesheet for the other palettes.
+Use `theme` for light or dark mode and `palette` for the color scheme. GitHub is the default palette. Monokai, Solarized and High Contrast are also built in. Load [csv.themes.css](csv.themes.css) after the base stylesheet for the other palettes.
 
 Options override container settings. Omit an option or pass `null` to keep its current value. Call `setOptions(changes)` on the returned viewer to apply settings immediately. Presentation changes preserve the displayed document. The text controls resize content in `0.125rem` steps. Content padding stays fixed. The document frame, toolbar, and status line keep their size. Reset restores the configured or inherited size. Numeric `fontSize` uses rem. CSS sizes such as `20px` also work within the `0.5rem` to `3rem` range. Invalid appearance values throw `RangeError` before replacing the document.
 
@@ -414,7 +414,7 @@ Use **Copy CSS** in the playground to export appearance settings. Set `--by-view
 
 ### Palette names
 
-`monokai`, `github`, `solarized`, `high-contrast`, `dracula`, `darcula`, `nord`, `catppuccin`, `catppuccin-frappe`, `catppuccin-macchiato`, `rose-pine`, `rose-pine-moon`, `gruvbox`, `gruvbox-material`, `tokyo-night`, `tokyo-storm`, `tokyo-moon`, `one`, `material`, `material-ocean`, `night-owl`, `synthwave`, `ayu`, `everforest`, `kanagawa`, `selenized`, `vscode`, `monokai-dimmed`, `discord`, `slack`, `bonyur`, `sakura`, `bubblegum`, `candy`, `rose-gold`, `lavender`, `cyberpunk`, `sunset`, `volcano`, `amber`, `terminal`, `paper`, `ink`, `ocean`, `forest`, `mint`, `ice`, `sepia`.
+`github`, `monokai`, `solarized`, `high-contrast`, `dracula`, `darcula`, `nord`, `catppuccin`, `catppuccin-frappe`, `catppuccin-macchiato`, `rose-pine`, `rose-pine-moon`, `gruvbox`, `gruvbox-material`, `tokyo-night`, `tokyo-storm`, `tokyo-moon`, `one`, `material`, `material-ocean`, `night-owl`, `synthwave`, `ayu`, `everforest`, `kanagawa`, `selenized`, `vscode`, `monokai-dimmed`, `discord`, `slack`, `bonyur`, `sakura`, `bubblegum`, `candy`, `rose-gold`, `lavender`, `cyberpunk`, `sunset`, `volcano`, `amber`, `terminal`, `paper`, `ink`, `ocean`, `forest`, `mint`, `ice`, `sepia`.
 
 High Contrast text colors target at least [7:1 contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html), with [3:1 contrast for control boundaries and focus cues](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). Check contrast again when you override colors.
 
