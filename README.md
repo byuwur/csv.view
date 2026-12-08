@@ -1,5 +1,12 @@
 # CSV.view
 
+<!--
+  File: README.md
+  Desc: Introduces CSV.view and documents its usage and setup.
+  Deps: None.
+  Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+-->
+
 Turn CSV, TSV, or arrays of records into a table with search, sorting, filters, and pagination.
 
 ![CSV.view preview](prev.jpg)
