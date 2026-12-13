@@ -74,6 +74,9 @@ test("CSV playground loads, updates, and copies a starter", { timeout: 30000 }, 
   });
   // ===== BROWSER INTERACTIONS =====
   await page.goto("https://playground.test/index.html");
+  const config = JSON.parse(await page.locator("#options-json").inputValue());
+  assert.equal(config.sourceType, "text");
+  assert.equal(config.controlsPosition, "top");
   assert.equal(await page.locator("#latest-release").getAttribute("href"), "https://github.com/byuwur/csv.view/releases/latest");
   assert.equal(await page.locator("#download-release").getAttribute("href"), "https://github.com/byuwur/csv.view/releases/latest/download/csv.view.zip");
   assert.equal(await page.locator("#download-minified").getAttribute("href"), "https://github.com/byuwur/csv.view/releases/latest/download/csv.view.minified.zip");
