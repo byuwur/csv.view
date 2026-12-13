@@ -1,6 +1,6 @@
 {
   "name": "@byuwur/csv.view",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "description": "Turn CSV and TSV into sortable tables with search and column filters.",
   "keywords": [
     "csv-viewer",
