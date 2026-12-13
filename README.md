@@ -360,7 +360,7 @@ viewer.destroy(); // Call when the host panel is removed.
 | `skipEmptyLines`   | `true`              | Skip physically empty lines. Quoted empty cells and delimiter-only rows remain.                                                                            |
 | `pageSize`         | `50`                | Rows per page, integer 1-1000; invalid values use 50.                                                                                                      |
 | `search`           | `false`             | Global case-insensitive substring search, including hidden columns.                                                                                        |
-| `columnFilters`    | `false`             | Per-column substring filters; combined with search using AND. Hidden filters remain active.                                                                |
+| `columnFilters`    | `false`             | Per-column substring filters; combined with search using AND. Use **Clear hidden filters** to remove filters on hidden columns.                            |
 | `visibleColumns`   | all                 | Array of zero-based indices or column names. Duplicate names match every column with that name; an empty array hides all columns.                          |
 | `copyCells`        | `false`             | Cells become keyboard-accessible copy buttons, keeping the same text and spacing.                                                                          |
 | `animations`       | `true`              | Animate controls, disclosures and theme backgrounds. Overrides the system motion preference.                                                               |

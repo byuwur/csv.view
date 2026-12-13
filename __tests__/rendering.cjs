@@ -182,5 +182,19 @@ test("CSV library", { timeout: 30000 }, async (t) => {
     assert.deepEqual(count, [100000, "RangeError"]);
   });
 
+  await t.test("hidden column filters can be cleared without showing the column", async () => {
+    await page.evaluate(() => byCSVviewer(root, "Name,Group\nAda,A\nBen,B", { columnFilters: true, columnsButton: true }).ready);
+    await page.getByLabel("Filter Group").fill("B");
+    await page.waitForSelector("tbody tr:only-child");
+    await page.locator(".byCSVcolumns summary").click();
+    await page.locator(".byCSVcolumns input").nth(1).uncheck();
+    const clear = page.getByRole("button", { name: "Clear hidden column filters" });
+    assert.equal(await page.locator("tbody tr").count(), 1);
+    await clear.click();
+    await page.waitForSelector("tbody tr:nth-child(2)");
+    assert.equal(await clear.isVisible(), false);
+    assert.equal(await page.locator("tbody tr:first-child td").count(), 1);
+  });
+
   assert.deepEqual(errors, [], "No uncaught browser errors");
 });

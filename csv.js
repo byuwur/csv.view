@@ -676,6 +676,15 @@
           chooser.appendChild(label);
         });
         if (columnsButton) actions.appendChild(chooser);
+        const clearHidden =
+          columnsButton &&
+          columnFilters &&
+          button(actions, "Clear hidden filters", "Clear hidden column filters", () => {
+            filters.forEach((filter, index) => {
+              if (!visible[index]) filters[index] = "";
+            });
+            update();
+          });
         const scroll = node("div", "byCSVscroll");
         scroll.tabIndex = 0;
         scroll.setAttribute("role", "region");
@@ -765,6 +774,7 @@
             table.replaceChildren(createHeader(), body);
             if (focusedColumn !== undefined) table.querySelector(`button[data-column="${focusedColumn}"]`)?.focus({ preventScroll: true });
           } else table.tBodies[0].replaceWith(body);
+          if (clearHidden) clearHidden.hidden = !filters.some((filter, index) => filter && !visible[index]);
           pager.hidden = !pagination || count <= 1;
           state.syncStatus = () => {
             const { statusBar = true } = options;

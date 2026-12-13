@@ -153,9 +153,7 @@
 .byCSVdocument .byCSVtable tbody tr:last-child td {
   border-bottom: 0;
 }
-.byCSVdocument th {
-  background: var(--by-view-alt);
-}
+.byCSVdocument th,
 .byCSVdocument tr:nth-child(even) td {
   background: var(--by-view-alt);
 }
