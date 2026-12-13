@@ -7,7 +7,9 @@
   Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
 -->
 
-Turn CSV, TSV, or arrays of records into a table with search, sorting, filters, and pagination.
+Turn CSV and TSV into sortable tables with search and column filters.
+
+[Live playground](https://csv.byuwur.co/) · [HTML quick start](#quick-start) · [npm and frameworks](#npm-and-frameworks)
 
 ![CSV.view preview](prev.jpg)
 
@@ -32,7 +34,8 @@ Turn CSV, TSV, or arrays of records into a table with search, sorting, filters, 
 <div id="viewer" data-theme="light"></div>
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    byCSVviewer(document.getElementById("viewer"), "name,score\nAndres,10\nSam,8");
+    const csv = 'name,score\n"Trujillo, Andres",10\nSam,8';
+    byCSVviewer(document.getElementById("viewer"), csv, { search: true, columnFilters: true });
   });
 </script>
 ```
