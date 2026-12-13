@@ -425,7 +425,8 @@
       rows.push(row);
     };
     if (Array.isArray(input)) {
-      if (input.length > 100000) throw new RangeError("CSV exceeds 100,000 rows.");
+      const header = options.headers && Array.isArray(input[0]);
+      if (input.length > (header ? 100001 : 100000)) throw new RangeError("CSV exceeds 100,000 rows.");
       if (!input.length) return { columns, rows };
       if (Array.isArray(input[0])) {
         for (let i = 0; i < input.length; i++) {

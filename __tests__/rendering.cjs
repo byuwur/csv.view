@@ -169,5 +169,18 @@ test("CSV library", { timeout: 30000 }, async (t) => {
     assert.equal(await page.locator(".byVIEWcopy").isDisabled(), true);
   });
 
+  await t.test("the limit counts data rows independently of a header row", async () => {
+    const count = await page.evaluate(() => {
+      const rows = [["header"], ...Array(100000).fill(["x"])];
+      const valid = byCSVviewer.parse(rows).rows.length;
+      try {
+        byCSVviewer.parse(rows, { headers: false });
+      } catch (error) {
+        return [valid, error.name];
+      }
+    });
+    assert.deepEqual(count, [100000, "RangeError"]);
+  });
+
   assert.deepEqual(errors, [], "No uncaught browser errors");
 });
