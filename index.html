@@ -1225,7 +1225,7 @@ import "@byuwur/csv.view/style.css";
       "use strict";
 
       document.addEventListener("DOMContentLoaded", () => {
-        const endScript = "</" + "script>";
+        const END_SCRIPT = "</" + "script>";
         const controlTooltips = [];
         if (window.bootstrap?.Tooltip && typeof window.Popper?.createPopper === "function") {
           document.querySelectorAll('#viewer-options label[data-bs-toggle="tooltip"]').forEach((label) => {
@@ -1251,15 +1251,15 @@ import "@byuwur/csv.view/style.css";
         const error = document.getElementById("source-error");
         const status = document.getElementById("render-status");
         // prettier-ignore
-        const samples = {
+        const SAMPLES = {
           default: {"name": "Default showcase", "source": "Name,Role,Location,Notes\nAndres,Developer,Bogota,\"Build small, useful things.\"\nSam,Designer,London,\"Quotes: \"\"hello\"\"\"\nLee,Engineer,Tokyo,\"A note that spans\ntwo lines.\"\nAlex,Maintainer,Oslo,Ready"},
           quoted: {"name": "Quoted fields", "source": "Name,Note\nAndres,\"Hello, world\"\nSam,\"Two\nlines\""},
           tsv: {"name": "TSV", "source": "Name\tScore\nAndres\t10\nSam\t8", "options": {"delimiter": "\t"}},
           empty: {"name": "Empty values", "source": "Name,Value\nEmpty,\"\"\nZero,0\nText,false"},
         };
-        source.value = samples.default.source;
+        source.value = SAMPLES.default.source;
         const initialSource = source.value;
-        const defaults = {
+        const DEFAULTS = {
           toolbar: true,
           credits: true,
           fontSizeControls: true,
@@ -1412,7 +1412,7 @@ import "@byuwur/csv.view/style.css";
         border: 0;
       }
     </style>
-    ${`<script src="csv.js">${endScript}`}
+    ${`<script src="csv.js">${END_SCRIPT}`}
   </head>
   <body>
     <div id="viewer" data-theme="light"></div>
@@ -1547,7 +1547,7 @@ import "@byuwur/csv.view/style.css";
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>CSV.view</title>
     <link rel="stylesheet" href="${base}csv${min}.css">
-    ${`<script src="${base}csv${min}.js" defer>${endScript}`}
+    ${`<script src="${base}csv${min}.js" defer>${END_SCRIPT}`}
   </head>
   <body>
     <div id="viewer" data-theme="light"></div>
@@ -1556,10 +1556,10 @@ import "@byuwur/csv.view/style.css";
         byCSVviewer(
           document.getElementById("viewer"),
           ${jsString(initialSource)},
-          ${JSON.stringify(defaults, null, 2).replaceAll("\n", "\n          ")}
+          ${JSON.stringify(DEFAULTS, null, 2).replaceAll("\n", "\n          ")}
         );
       });
-    ${endScript}`}
+    ${END_SCRIPT}`}
   </body>
 </html>`);
           document.getElementById("install-note").textContent = cdn ? "CDN updates may take time to reach caches." : "Place the HTML beside csv.js and csv.css.";
@@ -1661,7 +1661,7 @@ import "@byuwur/csv.view/style.css";
 
         document.querySelectorAll("[data-example]").forEach((button) =>
           button.addEventListener("click", () => {
-            const example = samples[button.dataset.example];
+            const example = SAMPLES[button.dataset.example];
             ++sourceVersion;
             source.value = example.source;
             form.elements.delimiter.value = example.options?.delimiter || ",";
@@ -1762,13 +1762,13 @@ import "@byuwur/csv.view/style.css";
           const editor = document.getElementById("custom-theme-css");
           const themeStatus = document.getElementById("theme-status");
           const selector = `.by${name.toUpperCase()}document`;
-          const bg = "--by-view-document-bg";
+          const BACKGROUND_PROPERTY = "--by-view-document-bg";
           const ink = name === "md" ? "--by-md-text" : name === "json" ? "--by-json-text" : "--by-view-text";
-          const properties = ["font-family", "font-size", "line-height", "--by-view-controls-font", bg, "--by-view-container-bg", ink];
+          const PROPERTIES = ["font-family", "font-size", "line-height", "--by-view-controls-font", BACKGROUND_PROPERTY, "--by-view-container-bg", ink];
           const declarations = () => {
             const rules = fields.map((field, index) => {
               const value = field.id === "preview-controls-font" ? field.querySelector("input:checked").value : field.value;
-              return [properties[index], field.checkValidity() ? value : ""];
+              return [PROPERTIES[index], field.checkValidity() ? value : ""];
             });
             if (!["md", "json"].includes(name)) rules.push(["--by-view-content-font", rules[0][1]], ["--by-view-line-height", rules[2][1]]);
             return rules.filter(([property, value]) => property !== "font-size" && value);
@@ -1789,7 +1789,7 @@ import "@byuwur/csv.view/style.css";
                 document.body.appendChild(probe);
                 const style = document.defaultView.getComputedStyle(probe);
                 const rules = [...style]
-                  .filter((property) => property.startsWith("--by-") && property !== "--by-view-toggle-position" && !property.endsWith("-themes-loaded") && !/font|line-height/.test(property))
+                  .filter((property) => property.startsWith("--by-") && property !== "--by-view-toggle-position" && !property.endsWith("-themes-loaded") && !property.includes("font") && !property.includes("line-height"))
                   .sort()
                   .map((property) => `  ${property}: ${style.getPropertyValue(property).trim()};`)
                   .join("\n");
