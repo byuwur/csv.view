@@ -457,7 +457,7 @@
     }
     if (typeof input !== "string") throw new TypeError("CSV input must be text or an array.");
     if (input.length > 10000000) throw new RangeError("CSV exceeds 10 million characters.");
-    const text = input.replace(/^\uFEFF/, "");
+    const text = input.startsWith("\uFEFF") ? input.slice(1) : input;
     let row = [],
       field = "",
       quoted = false,
