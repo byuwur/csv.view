@@ -4,7 +4,7 @@
   File: README.md
   Desc: Introduces CSV.view and documents its usage and setup.
   Deps: None.
-  Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+  Copyright (c) 2026 Andrés Trujillo [Mateus] @byUwUr
 -->
 
 Turn CSV and TSV into sortable tables with search and column filters.
@@ -458,4 +458,4 @@ Run `npm run verify:package` to pack, install and check this package in a fresh 
 
 ## License
 
-MIT (c) 2026 Andres Trujillo [Mateus] byUwUr. See [LICENSE](LICENSE.md).
+MIT (c) 2026 Andrés Trujillo [Mateus] @byUwUr. See [LICENSE](LICENSE.md).
