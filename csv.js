@@ -13,7 +13,7 @@
   if (global.byCSVviewer?.initialized) return;
 
   // ===== METADATA =====
-  byCSVviewer.VERSION = "2.9"; // 2026-12-11
+  byCSVviewer.VERSION = "2.10"; // 2026-12-22
   // Mirrored helpers are checked by code.view/.github/scripts/check-family.mjs.
   const COMPONENT_NAME = "CSV.view";
   const THEME_FILE = "csv";
