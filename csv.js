@@ -729,6 +729,7 @@
         });
         const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
         // ===== RENDERING =====
+        /** Build headers for visible columns and restore the active filters and sort direction. */
         const createHeader = () => {
           const head = node("thead"),
             header = node("tr");
@@ -738,8 +739,10 @@
             if (!visible[index]) return;
             const th = node("th");
             th.scope = "col";
-            if (sorting) th.setAttribute("aria-sort", sortColumn === index ? (direction === 1 ? "ascending" : "descending") : "none");
-            if (sorting)
+            if (sorting) {
+              let order = "none";
+              if (sortColumn === index) order = direction === 1 ? "ascending" : "descending";
+              th.setAttribute("aria-sort", order);
               button(th, name || `Column ${index + 1}`, `Sort by ${name || `column ${index + 1}`}`, () => {
                 if (sortColumn !== index) {
                   sortColumn = index;
@@ -752,7 +755,7 @@
                 }
                 update();
               }).dataset.column = String(index);
-            else th.textContent = name || `Column ${index + 1}`;
+            } else th.textContent = name || `Column ${index + 1}`;
             header.appendChild(th);
             if (columnFilters) {
               const cell = node("th");
@@ -772,6 +775,7 @@
           if (columnFilters) head.appendChild(filterRow);
           return head;
         };
+        /** Replace the current page, preserving the focused sort control when the header changes. */
         const renderPage = (rebuildHeader = true) => {
           if (!state.active) return;
           const count = !pagination ? 1 : Math.max(1, Math.ceil(indices.length / options.pageSize));
@@ -800,16 +804,17 @@
             status.hidden = !statusBar && indices.length > 0 && visible.some(Boolean);
           };
           state.syncStatus();
-          status.textContent = !visible.some(Boolean) ? "All columns are hidden." : indices.length ? `${indices.length.toLocaleString()} of ${data.rows.length.toLocaleString()} rows` : "No matching rows.";
+          let message = "No matching rows.";
+          if (!visible.some(Boolean)) message = "All columns are hidden.";
+          else if (indices.length) message = `${indices.length.toLocaleString()} of ${data.rows.length.toLocaleString()} rows`;
+          status.textContent = message;
           pageLabel.textContent = `Page ${page + 1} of ${count}`;
           previous.disabled = page === 0;
           next.disabled = page + 1 >= count;
           element.setAttribute("aria-busy", "false");
         };
-        // Build a filtered/sorted index without changing source rows; superseded passes cannot publish results.
+        /** Filter and sort row indices without mutating the source. Only the latest query can publish its results. */
         const update = async (rebuildHeader = true) => {
-          // Filter/sort row indices instead of mutating the parsed data or its input order.
-          // A newer query must supersede this pass before it publishes its results.
           const version = ++generation;
           element.setAttribute("aria-busy", "true");
           const query = search.value.toLowerCase();
