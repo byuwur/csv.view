@@ -366,7 +366,7 @@ viewer.destroy(); // Call when the host panel is removed.
 | `columnFilters`    | `false`             | Per-column substring filters; combined with search using AND. Use **Clear hidden filters** to remove filters on hidden columns.                            |
 | `visibleColumns`   | all                 | Array of zero-based indices or column names. Duplicate names match every column with that name; an empty array hides all columns.                          |
 | `copyCells`        | `false`             | Cells become keyboard-accessible copy buttons, keeping the same text and spacing.                                                                          |
-| `animations`       | `true`              | Animate controls, disclosures and theme backgrounds. Overrides the system motion preference.                                                               |
+| `animations`       | `true`              | Animate controls, disclosures and theme switches. Overrides the system motion preference.                                                                  |
 | `appearAnimation`  | `false`             | Fade the viewer in on each render when `animations` is enabled. Initial rendering remains immediate by default.                                            |
 | `toolbar`          | `true`              | Show the viewer header; secondary tools are configured separately.                                                                                         |
 | `credits`          | `true`              | Show attribution in the header.                                                                                                                            |
